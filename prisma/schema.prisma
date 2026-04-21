@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  nameRu    String
+  nameKk    String     @default("")
+  nameEn    String     @default("")
+  descRu    String?
+  descKk    String?
+  descEn    String?
+  icon      String?
+  image     String?
+  parentId  String?
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryTree")
+  products  Product[]
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Product {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  sku           String             @unique
+  nameRu        String
+  nameKk        String             @default("")
+  nameEn        String             @default("")
+  descRu        String?            @db.Text
+  descKk        String?            @db.Text
+  descEn        String?            @db.Text
+  shortDescRu   String?
+  shortDescKk   String?
+  shortDescEn   String?
+  price         Decimal            @db.Decimal(10, 2)
+  oldPrice      Decimal?           @db.Decimal(10, 2)
+  costPrice     Decimal?           @db.Decimal(10, 2)
+  currency      String             @default("KZT")
+  stock         Int                @default(0)
+  lowStockAlert Int                @default(5)
+  unit          String             @default("шт")
+  weight        Decimal?           @db.Decimal(10, 3)
+  volume        Decimal?           @db.Decimal(10, 3)
+  brand         String?
+  manufacturer  String?
+  countryOrigin String?
+  categoryId    String
+  category      Category           @relation(fields: [categoryId], references: [id])
+  images        ProductImage[]
+  attributes    ProductAttribute[]
+  badges        String[]
+  isActive      Boolean            @default(true)
+  isFeatured    Boolean            @default(false)
+  rating        Decimal            @default(0) @db.Decimal(2, 1)
+  reviewCount   Int                @default(0)
+  viewCount     Int                @default(0)
+  orderItems    OrderItem[]
+  promotions    ProductPromotion[]
+  metaTitleRu   String?
+  metaTitleKk   String?
+  metaTitleEn   String?
+  metaDescRu    String?
+  metaDescKk    String?
+  metaDescEn    String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([categoryId])
+  @@index([slug])
+  @@index([isActive, isFeatured])
+  @@index([price])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductAttribute {
+  id        String  @id @default(cuid())
+  nameRu    String
+  nameKk    String  @default("")
+  nameEn    String  @default("")
+  valueRu   String
+  valueKk   String  @default("")
+  valueEn   String  @default("")
+  sortOrder Int     @default(0)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  status          String      @default("new")
+  items           OrderItem[]
+  subtotal        Decimal     @db.Decimal(10, 2)
+  deliveryFee     Decimal     @default(0) @db.Decimal(10, 2)
+  discount        Decimal     @default(0) @db.Decimal(10, 2)
+  total           Decimal     @db.Decimal(10, 2)
+  currency        String      @default("KZT")
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  deliveryMethod  String?
+  deliveryAddress String?     @db.Text
+  deliveryCity    String?
+  deliveryNote    String?     @db.Text
+  paymentMethod   String?
+  paymentStatus   String      @default("pending")
+  notes           String?     @db.Text
+  adminNotes      String?     @db.Text
+  source          String      @default("website")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([status])
+  @@index([orderNumber])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  nameRu    String
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+  total     Decimal @db.Decimal(10, 2)
+}
+
+model Banner {
+  id           String   @id @default(cuid())
+  titleRu      String?
+  titleKk      String?
+  titleEn      String?
+  subtitleRu   String?
+  subtitleKk   String?
+  subtitleEn   String?
+  imageDesktop String
+  imageMobile  String?
+  link         String?
+  buttonTextRu String?
+  buttonTextKk String?
+  buttonTextEn String?
+  position     String   @default("hero")
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  startDate    DateTime?
+  endDate      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Promotion {
+  id             String             @id @default(cuid())
+  nameRu         String
+  nameKk         String             @default("")
+  nameEn         String             @default("")
+  descRu         String?
+  type           String
+  value          Decimal            @db.Decimal(10, 2)
+  minOrderAmount Decimal?           @db.Decimal(10, 2)
+  products       ProductPromotion[]
+  isActive       Boolean            @default(true)
+  startDate      DateTime
+  endDate        DateTime
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+}
+
+model ProductPromotion {
+  id          String    @id @default(cuid())
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  promotionId String
+  promotion   Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, promotionId])
+}

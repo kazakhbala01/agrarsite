@@ -1,0 +1,167 @@
+{
+  "seo": {
+    "description": "AgroElite — professional agri solutions for farms across Kazakhstan: fertilizers, crop protection, biostimulants and micronutrients."
+  },
+  "nav": {
+    "catalog": "Catalog",
+    "about": "Why us",
+    "contact": "Contact",
+    "faq": "FAQ"
+  },
+  "common": {
+    "call": "Call us",
+    "consultation": "Get advice",
+    "cart": "Cart",
+    "workingHours": "Mon–Fri 9:00–18:00"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Professional agri solutions",
+      "title": "Nutrition, protection, and yield support for fields, orchards, and greenhouses",
+      "description": "We build tailored product programs to match your crop, growth stage, and region. Complex fertilizers, crop protection and biostimulants from trusted manufacturers.",
+      "primaryCta": "Open the catalog",
+      "secondaryCta": "Talk to an agronomist",
+      "summary": {
+        "categoriesLabel": "Categories",
+        "productsLabel": "Products",
+        "focusLabel": "Season focus",
+        "focusValue": "Nutrition + protection + advisory"
+      },
+      "stats": [
+        {
+          "value": "500+",
+          "label": "farms supported across Kazakhstan"
+        },
+        {
+          "value": "24/7",
+          "label": "responsive support and solution selection"
+        },
+        {
+          "value": "150+",
+          "label": "fertilizer and crop protection products in catalog"
+        }
+      ]
+    },
+    "categories": {
+      "eyebrow": "Categories",
+      "title": "Complete range for agribusiness",
+      "description": "From complex fertilizers to biostimulants — everything you need to nourish and protect your crops, all in one place."
+    },
+    "products": {
+      "eyebrow": "Popular products",
+      "title": "Top solutions for your harvest",
+      "description": "The most in-demand products of the season: proven formulas from leading manufacturers for maximum crop yield."
+    },
+    "advantages": {
+      "eyebrow": "Why AgroElite",
+      "title": "A reliable partner for your farm",
+      "description": "We don't just sell fertilizers — we help you build an effective nutrition and protection program for every crop.",
+      "items": [
+        {
+          "title": "Yield growth",
+          "description": "Practical nutrition programs that help crops overcome stress and realize full field potential."
+        },
+        {
+          "title": "Precise nutrition",
+          "description": "Individual product selection for each crop, growth stage, and soil-climate conditions."
+        },
+        {
+          "title": "Stronger roots",
+          "description": "Specialized products for crop start, rooting, and recovery after adverse conditions."
+        },
+        {
+          "title": "Farm economics",
+          "description": "Optimal price-to-effectiveness ratio. Flexible payment terms and discounts for large farms."
+        },
+        {
+          "title": "Eco-friendly approach",
+          "description": "Biological solutions and gentle anti-stress formulas for modern crop management programs."
+        },
+        {
+          "title": "Delivery across Kazakhstan",
+          "description": "Fast logistics to all regions. Personal account manager and agronomic support included."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Common questions",
+      "title": "Answers to popular questions",
+      "description": "We've compiled answers to the most frequently asked questions about orders, delivery, and our products.",
+      "footer": "Didn't find your answer? Contact our manager — we're happy to help.",
+      "items": [
+        {
+          "question": "What is the minimum order amount?",
+          "answer": "There is no minimum order — you can order even a single unit. For large farms, we offer special terms and volume discounts."
+        },
+        {
+          "question": "How fast is delivery?",
+          "answer": "Within Almaty — 1–2 business days. Across Kazakhstan — 3–7 business days depending on the region. We work with reliable logistics partners."
+        },
+        {
+          "question": "Can I get agronomist consultation?",
+          "answer": "Yes! Our specialists will help you choose the optimal nutrition and protection program for your crop, soil, and climate conditions. Call or write via WhatsApp."
+        },
+        {
+          "question": "Do you work with legal entities?",
+          "answer": "Absolutely. We provide a full document package: invoices, waybills, and quality certificates. Regular clients enjoy special conditions."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Ready to start?",
+      "title": "Book a free consultation with an agronomist",
+      "description": "Our specialists will help you choose the optimal program for your farm. Free calculation and recommendations.",
+      "primaryCta": "Call our team",
+      "secondaryCta": "Explore catalog",
+      "contactLabels": {
+        "phone": "Phone",
+        "email": "Email"
+      }
+    }
+  },
+  "catalog": {
+    "catalogTitle": "Product Catalog",
+    "searchPlaceholder": "Search products...",
+    "categories": "Categories",
+    "allProducts": "All products",
+    "price": "Price",
+    "min": "Min",
+    "max": "Max",
+    "availability": "Availability",
+    "inStockOnly": "In stock",
+    "filters": "Filters",
+    "noProductsFound": "No products found",
+    "tryDifferentFilters": "Try changing the filter parameters or search string."
+  },
+  "products": {
+    "description": "Description",
+    "specifications": "Specifications",
+    "deliveryAndPayment": "Delivery and Payment",
+    "quantity": "Quantity",
+    "relatedProducts": "Related products",
+    "reviews": "reviews",
+    "addToCart": "Add to cart",
+    "added": "Added",
+    "reviewsLabel": "reviews",
+    "stock": {
+      "in": "In stock",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "badges": {
+      "popular": "Popular",
+      "new": "New",
+      "sale": "Sale",
+      "bestseller": "Best seller"
+    }
+  },
+  "footer": {
+    "description": "AgroElite — professional agri solutions: fertilizers, crop protection, micronutrients and agronomist consultations all in one system.",
+    "rights": "© 2026 AgroElite. All rights reserved.",
+    "sections": {
+      "navigation": "Navigation",
+      "contact": "Contact",
+      "social": "Social"
+    }
+  }
+}
